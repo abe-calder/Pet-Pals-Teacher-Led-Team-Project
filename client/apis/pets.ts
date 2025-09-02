@@ -1,0 +1,64 @@
+import request from 'superagent'
+import { Pet, PetData, PetSuggestion } from '@models/pets'
+
+const baseUrl = '/api/v1/pets'
+
+// Premade
+export async function getRandomPet(count: number) {
+  const url = `${baseUrl}/random`
+  const res = await request.get(url).query({ count })
+  return res.body as Pet[]
+}
+
+// Feature 5: Pet Profile Page
+export async function getPetById(id: number) {
+  // TODO: Implement this function
+  return {} as Pet
+}
+
+// Feature 2: Home Page with Pet Carousel
+export async function getPets() {
+  // TODO: Implement this function
+  return [] as Pet[]
+}
+
+// Feature 3: Pet Search and Filtering
+export async function searchPets(criteria: any) {
+  // TODO: Implement this function
+  return [] as Pet[]
+}
+
+// Feature 4: Favoriting Pets
+export async function togglefavourite(id: number, isfavourite: boolean) {
+  // TODO: Implement this function
+}
+
+// Feature 7: Pet Profile Management (Create and Update)
+export async function getPetsByOwnerId(ownerId: string) {
+  // TODO: Implement this function
+  return [] as Pet[]
+}
+
+// Feature 7: Pet Profile Management (Create and Update)
+export async function addPet(pet: PetData) {
+  // TODO: Implement this function
+  return 0 as number
+}
+
+// Feature 6: Adopt Pet
+export async function adoptPetById(id: number) {
+  // TODO: Implement this function
+  return
+}
+
+// Feature 7: Pet Profile Management (Create and Update)
+export async function updatePet(id: number, pet: PetData) {
+  // TODO: Implement this function
+  return
+}
+
+// Feature 8: Pet Profile Matching
+export async function getMatchingPets(id: number) {
+  // TODO: Implement this function
+  return [] as PetSuggestion[]
+}
