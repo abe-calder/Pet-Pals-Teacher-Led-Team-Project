@@ -26,12 +26,6 @@ export default function SimpleSlider() {
     return <p>An error occurred!</p>
   }
 
-  function handleCardClick() {}
-
-  const petObj = {
-    pets,
-    handleCardClick,
-  }
   return (
     <>
       <button
