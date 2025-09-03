@@ -8,7 +8,7 @@ import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline'
 import { Fragment } from 'react'
 import { Link } from 'react-router-dom'
 import { Button } from '@/components/Button.tsx'
-
+import Nav from '../Nav.tsx'
 const links = [
   { name: 'Random', to: '/random' },
   { name: 'Gallery', to: '/gallery' },
@@ -70,7 +70,7 @@ export default function Navigation() {
           {/* DESKTOP */}
           <div className="hidden items-center md:flex md:flex-row">
             <span className="mr-5 text-sm text-white font-medium lg:text-lg lg:leading-none">
-              Welcome Pet Lover!
+              <Nav />
             </span>
           </div>
         </div>
