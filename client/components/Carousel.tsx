@@ -9,6 +9,11 @@ export default function SimpleSlider() {
 
   const sliderRef = useRef<Slider | null>(null)
 
+  const handleCardClick = (pet: Pet) => {
+    console.log('Woof ~ Meow', pet.name)
+    //ADD CLICK THROUGH TO EACH PET
+  }
+
   const settings = {
     dots: true,
     infinite: true,
@@ -34,9 +39,11 @@ export default function SimpleSlider() {
       >
         &#10508;
       </button>
-      <Slider ref={sliderRef} {...settings}>
+      <Slider ref={sliderRef} {...settings} className="flex justify-center">
         {pets.map((pet: Pet) => (
-          <div>{Card(pet)}</div>
+          <div>
+            <Card pet={pet} onClick={() => handleCardClick(pet)} />
+          </div>
         ))}
       </Slider>
       <button
