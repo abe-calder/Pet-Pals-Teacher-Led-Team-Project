@@ -40,7 +40,14 @@ export async function getRandomPets(count: number) {
  * Get all pets
  */
 export async function getPets() {
-  return [] as Pet[]
+  const allPets = await db('pets').select(
+    'id',
+    'name',
+    'bio',
+    'img_url as imgUrl',
+    'is_favourite as isfavourite',
+  )
+  return allPets as Pet[]
 }
 
 /**
