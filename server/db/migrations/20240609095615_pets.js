@@ -5,7 +5,7 @@
 export function up(knex) {
   return knex.schema.createTable('pets', (table) => {
     table.integer('id').primary()
-    table.string('owner_id')
+    table.string('owner_id').references('owners.id')
     table.string('name')
     table.text('bio')
     table.string('species')
