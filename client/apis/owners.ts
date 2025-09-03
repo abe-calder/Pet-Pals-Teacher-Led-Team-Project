@@ -9,8 +9,9 @@ export async function getOwnerById(id: string) {
   return {} as Owner
 }
 
-// Feature 6: Authentication and Authorisation
-export async function getOwners() {
+// Feature 7: Pet Profile Management (Create and Update)
+export async function getPetsByOwnerId(ownerId: string) {
   // TODO: Implement this function
-  return [] as Owner[]
+
+  return [] as Pet[]
 }
