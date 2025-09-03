@@ -1,26 +1,20 @@
 import { useQuery } from '@tanstack/react-query'
+import { getOwnerById, getPetsByOwnerId } from '../apis/owners.ts'
 
-export default function useOwnerWithPet() {
-  // const {
-  //   data: userPets,
-  //   isLoading: isUserPetsLoading,
-  //   isError: isUserPetsError,
-  // } =
-  useQuery({
-    queryKey: ['owners-pet'],
-    queryFn: () => placeholder(),
-    refetchOnWindowFocus: false,
-    refetchOnMount: true,
+export default function useOwnerWithPet(id: string) {
+  console.log(id)
+  const query1 = useQuery({
+    queryKey: ['owners-by-id', id],
+    queryFn: () => getOwnerById(id),
   })
-  // const {
-  //   data: owner,
-  //   isLoading: ownerIsLoading,
-  //   isError: ownerIsError,
-  // } =
-  useQuery({
-    queryKey: ['owners-by-id'],
-    queryFn: () => placeholder(),
-    refetchOnWindowFocus: false,
-    refetchOnMount: true,
+
+  const query2 = useQuery({
+    queryKey: ['owners-pet', id],
+    queryFn: () => getPetsByOwnerId(id),
   })
+
+  return {
+    owner: query1,
+    pets: query2,
+  }
 }

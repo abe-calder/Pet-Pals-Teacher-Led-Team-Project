@@ -20,7 +20,7 @@ export async function getOwnerById(id: string): Promise<Owner> {
 export async function getPetsByOwnerId(ownerId: string) {
   const petsByOwner = await db('owners')
     .join('pets', 'pets.owner_id', 'owners.id')
-    .where({ ownerId })
+    .where('owners.id', ownerId)
     .select(
       'pets.id as id',
       'pets.owner_id as ownerId',
