@@ -1,4 +1,5 @@
 import PageTitle from '@/components/PageTitle'
+import Carousel from '@/components/Carousel'
 
 // This is the starter Home page component
 // This will be fully implemented in Feature 2
@@ -13,7 +14,7 @@ function Home() {
             Discover and connect with amazing pets from around the community.
           </p>
         </div>
-
+        <Carousel />
         <div className="bg-gray-100 p-6 rounded-lg mb-8">
           <h3 className="text-xl font-semibold mb-4">Features to implement:</h3>
           <ul className="list-disc pl-6 space-y-2">
