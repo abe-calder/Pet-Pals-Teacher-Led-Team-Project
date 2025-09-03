@@ -1,5 +1,5 @@
 import express from 'express'
-import * as db from '../db/functions/pets'
+import *  as db from '../db/functions/pets'
 
 const router = express.Router()
 
@@ -33,7 +33,9 @@ router.get('/random', async (req, res) => {
 router.get('/', async (req, res) => {
   try {
     // TODO: Implement this route
-    res.status(501).json({ message: 'Not implemented yet' })
+    const allPets = await db.getPets()
+    res.json(allPets)
+    console.log (allPets)
   } catch (error) {
     if (error instanceof Error) {
       console.error(error.message)
