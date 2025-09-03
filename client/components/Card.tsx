@@ -21,10 +21,18 @@ export default function Card({ pet, onClick }: Props) {
     return <h1>Error</h1>
   }
   return (
-    <button className="text-center p-4 border rounded shadow" onClick={onClick}>
-      <h3>Pet Card Component</h3>
-      <h4>{data.name}</h4>
-      <p>This component will display pet information</p>
+    <button
+      className="w-[28rem] sm:w-96 md:w-[28rem] text-center p-4 shadow rounded-lg border-2 border-teal-500"
+      onClick={onClick}
+    >
+      <h4>{pet.name}</h4>
+      <img
+        src={pet.imgUrl}
+        alt="Pet"
+        className="mx-auto object-scale-down border rounded"
+      ></img>
+      <p>{pet.bio}</p>
+      <p>{pet.isfavourite}</p>
     </button>
   )
 }
