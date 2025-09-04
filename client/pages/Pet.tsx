@@ -37,8 +37,11 @@ function Pet() {
           pet={pet}
           onClick={() => {
             console.log('clicked pet!')
+            
           }}
+          
         />
+      
       </div>
     </>
   )

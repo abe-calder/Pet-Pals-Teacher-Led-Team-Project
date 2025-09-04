@@ -10,11 +10,22 @@ interface Props {
 // This will be fully implemented by Eilish
 export default function Card({ pet, onClick }: Props) {
   return (
-    <button className="w-[28rem] sm:w-96 md:w-[28rem] text-center p-4 shadow rounded-lg border-2 border-teal-500" onClick={onClick}>
+    <button
+      className="w-[28rem] sm:w-96 md:w-[28rem] text-center p-4 shadow rounded-lg border-2 border-teal-500"
+      onClick={onClick}
+    >
       <h4>{pet.name}</h4>
-      <img src={pet.imgUrl} alt="Pet" className="mx-auto object-scale-down border rounded"></img>
       <p>{pet.bio}</p>
-      <p>{pet.isfavourite}</p>
+      <p>Species: {pet.species}</p>
+      <p>Breed: {pet.breed}</p>
+      <p>Age: {pet.age}</p>
+      <p>Personality: {pet.personalityTags}</p>
+      <img
+        src={pet.imgUrl}
+        alt="Pet"
+        className="mx-auto object-scale-down border rounded"
+      ></img>
+      <p>{pet.isfavourite ? '❤️ Favourite' : ''}</p>
     </button>
   )
 }
