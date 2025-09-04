@@ -34,12 +34,6 @@ export async function togglefavourite(id: number, isfavourite: boolean) {
 }
 
 // Feature 7: Pet Profile Management (Create and Update)
-export async function getPetsByOwnerId(ownerId: string) {
-  // TODO: Implement this function
-  return [] as Pet[]
-}
-
-// Feature 7: Pet Profile Management (Create and Update)
 export async function addPet(pet: PetData) {
   // TODO: Implement this function
   return 0 as number
