@@ -22,6 +22,9 @@ export default function AddingPet() {
         <div className="text-center p-8">
           <p>This page will contain the form to add a new pet.</p>
         </div>
+        <div>
+          
+        </div>
       </div>
     </>
   )
