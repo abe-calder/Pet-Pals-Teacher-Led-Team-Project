@@ -1,10 +1,10 @@
 import { useQuery } from '@tanstack/react-query'
-import { getRandomPet } from '@/apis/pets'
+import { getPetById } from '@/apis/pets'
 
-export default function usePet(count: number) {
+export default function usePet(id: string) {
   return useQuery({
     queryKey: ['pets'],
-    queryFn: async () => getRandomPet(count),
+    queryFn: async () => getPetById(id),
     refetchOnWindowFocus: false,
     refetchOnMount: true,
   })
