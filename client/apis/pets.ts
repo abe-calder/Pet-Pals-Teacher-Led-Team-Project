@@ -11,9 +11,11 @@ export async function getRandomPet(count: number) {
 }
 
 // Feature 5: Pet Profile Page
-export async function getPetById(id: number) {
+export async function getPetById(id: string) {
+  const url = `${baseUrl}/${id}`
+  const res = await request.get(url)
   // TODO: Implement this function
-  return {} as Pet
+  return res.body as Pet
 }
 
 // Feature 2: Home Page with Pet Carousel
@@ -33,12 +35,6 @@ export async function searchPets(criteria: any) {
 // Feature 4: Favoriting Pets
 export async function togglefavourite(id: number, isfavourite: boolean) {
   // TODO: Implement this function
-}
-
-// Feature 7: Pet Profile Management (Create and Update)
-export async function getPetsByOwnerId(ownerId: string) {
-  // TODO: Implement this function
-  return [] as Pet[]
 }
 
 // Feature 7: Pet Profile Management (Create and Update)

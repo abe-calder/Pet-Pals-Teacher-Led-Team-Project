@@ -19,8 +19,11 @@ const petColumns = [
  * Feature 5: Pet Profile Page
  * Get a pet by its ID
  */
-export async function getPetById(id: number) {
-  return {} as Pet
+export async function getPetById(id: number): Promise<Pet> {
+  return db('pets')
+    .where({ id })
+    .first()
+    .select(...petColumns) as unknown as Pet
 }
 
 /**

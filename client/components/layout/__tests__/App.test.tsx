@@ -1,7 +1,22 @@
 //@vitest-environment jsdom
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { renderRoute } from '@/test/setup'
 import { within } from '@testing-library/react'
+import { useAuth0 } from '@auth0/auth0-react'
+
+vi.mock('@auth0/auth0-react')
+
+beforeEach(() => {
+  vi.mocked(useAuth0).mockReturnValue({
+    isAuthenticated: false,
+    user: { sub: 'bear@example.com', nickname: 'bear' },
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  } as any)
+})
+
+afterEach(() => {
+  vi.clearAllMocks()
+})
 
 describe('App layout renders correctly', () => {
   it('shows the navbar with correct navigation links', async () => {
@@ -39,6 +54,11 @@ describe('App layout renders correctly', () => {
     const addPetLink = within(navLinks).getByText('Add Pet')
     expect(addPetLink).toBeInTheDocument()
     expect(addPetLink.closest('a')).toHaveAttribute('href', '/add-pet')
+
+    //Login Logout link
+    const authLink = screen.getByText('Sign in')
+    expect(authLink).toBeInTheDocument()
+    expect(authLink.closest('button')).toHaveTextContent('Sign in')
   })
 
   it('shows the footer with copyright information', async () => {
