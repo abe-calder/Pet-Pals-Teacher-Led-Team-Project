@@ -32,10 +32,8 @@ router.get('/random', async (req, res) => {
  */
 router.get('/', async (req, res) => {
   try {
-    // TODO: Implement this route
     const allPets = await db.getPets()
     res.json(allPets)
-    //console.log (allPets)
   } catch (error) {
     if (error instanceof Error) {
       console.error(error.message)
