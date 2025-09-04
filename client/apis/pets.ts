@@ -11,9 +11,11 @@ export async function getRandomPet(count: number) {
 }
 
 // Feature 5: Pet Profile Page
-export async function getPetById(id: number) {
+export async function getPetById(id: string) {
+  const url = `${baseUrl}/${id}`
+  const res = await request.get(url)
   // TODO: Implement this function
-  return {} as Pet
+  return res.body as Pet
 }
 
 // Feature 2: Home Page with Pet Carousel
