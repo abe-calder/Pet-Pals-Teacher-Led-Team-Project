@@ -55,7 +55,7 @@ export async function togglefavourite(id: number, isfavourite: boolean) {
  * Feature 8: Create Pet Profile
  * Add a new pet
  */
-export async function addPet(petData: PetData) {
+export async function addPet(petData: unknown) {
   const petAdd = await db('pets')
     .insert(petData)
   return petAdd as number[]

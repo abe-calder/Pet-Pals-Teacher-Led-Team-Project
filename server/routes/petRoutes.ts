@@ -1,6 +1,7 @@
 import express from 'express'
 import * as db from '../db/functions/pets'
 
+
 const router = express.Router()
 
 /**
@@ -125,7 +126,31 @@ router.get('/:id/matches', async (req, res) => {
 router.post('/', async (req, res) => {
   try {
     // TODO: Implement this route
-    res.status(501).json({ message: 'Not implemented yet' })
+    const {
+      ownerId,
+      name,
+      bio,
+      species,
+      breed,
+      age,
+      imgUrl,
+      personalityTags,
+      isfavourite,
+    } = req.body
+    const convert = {
+      owner_id: ownerId,
+      name,
+      species,
+      bio,
+      breed,
+      age,
+      img_url: imgUrl,
+      personality_tags: personalityTags,
+      is_favourite: isfavourite,
+    }
+    const [result] = await db.addPet(convert)
+
+    res.status(201).json({ newPet: result, message: 'added pet' })
   } catch (error) {
     if (error instanceof Error) {
       console.error(error.message)
@@ -137,7 +162,7 @@ router.post('/', async (req, res) => {
 })
 
 /**
- * PUT /api/v1/pets/:id
+ * PUT /api/v1/pets/:id8i
  * Feature 9: Update Pet Profile
  * Update an existing pet
  */
