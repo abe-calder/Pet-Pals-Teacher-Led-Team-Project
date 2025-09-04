@@ -15,15 +15,7 @@ function Home() {
           </p>
         </div>
         <Carousel />
-        <div className="bg-gray-100 p-6 rounded-lg mb-8">
-          <h3 className="text-xl font-semibold mb-4">Features to implement:</h3>
-          <ul className="list-disc pl-6 space-y-2">
-            <li>Display featured pets on the homepage</li>
-            <li>Add search and filtering functionality</li>
-            <li>Implement pet favoriting system</li>
-            <li>Create browsing experience for pet discovery</li>
-          </ul>
-        </div>
+        <h3 className="lg:hidden text-center my-8">swipe</h3>
       </div>
     </>
   )

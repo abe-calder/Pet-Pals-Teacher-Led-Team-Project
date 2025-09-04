@@ -32,26 +32,30 @@ export default function SimpleSlider() {
   }
 
   return (
-    <>
+    <div className="relative mx-auto max-w-4x1">
       <button
-        className="absolute left-40 top-1/2 transform -translate-y-1/2 z-10 bg-gray-800 text-white p-2 rounded-full shadow-md hover:bg-[#29827F] transition"
+        className="hidden lg:block absolute left-40 top-1/2 transform -translate-y-1/2 z-10 bg-gray-800 text-white p-2 rounded-full shadow-md hover:bg-[#29827F] transition"
         onClick={() => sliderRef.current?.slickPrev()}
       >
         &#10508;
       </button>
-      <Slider ref={sliderRef} {...settings} className="flex justify-center">
+<div className="mx-16">
+      <Slider ref={sliderRef} {...settings}>
         {pets.map((pet: Pet) => (
-          <div>
+          <div key={pet.id} className="flex justify-center">
+            <div className="flex justify-center">
             <Card pet={pet} onClick={() => handleCardClick(pet)} />
+              </div>
           </div>
         ))}
       </Slider>
+      </div>
       <button
-        className="absolute right-40 top-1/2 transform -translate-y-1/2 z-10 bg-gray-800 text-white p-2 rounded-full shadow-md hover:bg-[#29827F] transition"
+        className="hidden lg:block absolute right-40 top-1/2 transform -translate-y-1/2 z-10 bg-gray-800 text-white p-2 rounded-full shadow-md hover:bg-[#29827F] transition"
         onClick={() => sliderRef.current?.slickNext()}
       >
         &#10511;
       </button>
-    </>
+    </div>
   )
 }
