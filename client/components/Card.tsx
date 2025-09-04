@@ -7,7 +7,6 @@ interface Props {
 }
 
 // Simple starter component for the Card
-// This will be fully implemented by Eilish
 export default function Card({ pet, onClick }: Props) {
   return (
     <>
@@ -24,9 +23,6 @@ export default function Card({ pet, onClick }: Props) {
         <p>{pet.bio}</p>
         <p>{pet.isfavourite}</p>
       </button>
-      {/* <div>
-        <p>{data.map(())}</p>
-      </div> */}
     </>
   )
 }

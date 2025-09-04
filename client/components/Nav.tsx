@@ -3,7 +3,6 @@ import { IfAuthenticated, IfNotAuthenticated } from './Authenticated.tsx'
 
 function Nav() {
   const { logout, loginWithRedirect, user } = useAuth0()
-  // const { data: userData } = useUser()
 
   const handleSignOut = () => {
     logout()
