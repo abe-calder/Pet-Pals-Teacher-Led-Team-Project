@@ -17,7 +17,7 @@ function Nav() {
     })
   }
   return (
-    <nav className="flex gap-4 p-4">
+    <div className="flex gap-4 p-4">
       <IfAuthenticated>
         <button onClick={handleSignOut}>Sign out</button>
         {user && <p>Welcome! Signed in as: {user?.nickname}</p>}
@@ -25,7 +25,7 @@ function Nav() {
       <IfNotAuthenticated>
         <button onClick={handleSignIn}>Sign in</button>
       </IfNotAuthenticated>
-    </nav>
+    </div>
   )
 }
 
