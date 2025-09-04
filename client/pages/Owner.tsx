@@ -4,16 +4,8 @@ import { useParams } from 'react-router-dom'
 import useOwnerWithPet from '@/hooks/use-owner-with-pets'
 
 function Owner() {
-  const { ownerId } = useParams() // Replace with dynamic ownerId if needed
+  const { ownerId } = useParams()
   const { owner, pets } = useOwnerWithPet(ownerId as string)
-
-  // function handleNextOwner() {
-  //   const owner = ownerId
-  //   console.log(owner)
-  //   const split = owner?.split(0, 5)
-  //   const number = Number(owner?.slice(5))
-  //   navigate(`${split}/${number + 1}`)
-  // }
 
   if (owner.isLoading || pets.isLoading) {
     return <p>...Loading</p>
@@ -45,7 +37,6 @@ function Owner() {
           }}
         />
       ))}
-      {/* <button onClick={() => handleNextOwner()}>Next Owner</button> */}
     </>
   )
 }

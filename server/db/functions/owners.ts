@@ -2,9 +2,6 @@ import db from '../connection'
 import { Owner } from '../../../models/owner'
 import { Pet } from '@models/pets'
 
-/**
- * Get owner by ID
- */
 export async function getOwnerById(id: string): Promise<Owner> {
   const owner = await db('owners')
     .where({ id })
@@ -14,9 +11,6 @@ export async function getOwnerById(id: string): Promise<Owner> {
   return owner
 }
 
-/**
- * TODO: Get pets by owner ID
- */
 export async function getPetsByOwnerId(ownerId: string) {
   const petsByOwner = await db('owners')
     .join('pets', 'pets.owner_id', 'owners.id')

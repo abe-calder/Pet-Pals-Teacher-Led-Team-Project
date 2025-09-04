@@ -39,6 +39,11 @@ describe('App layout renders correctly', () => {
     const addPetLink = within(navLinks).getByText('Add Pet')
     expect(addPetLink).toBeInTheDocument()
     expect(addPetLink.closest('a')).toHaveAttribute('href', '/add-pet')
+
+    // Login Logout link
+    const authLink = within(navLinks).getByText('Sign in')
+    expect(authLink).toBeInTheDocument()
+    expect(authLink.closest('button')).toHaveAttribute('name', 'Sign in')
   })
 
   it('shows the footer with copyright information', async () => {
