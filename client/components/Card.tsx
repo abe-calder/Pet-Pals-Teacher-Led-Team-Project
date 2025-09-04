@@ -7,7 +7,6 @@ interface Props {
 }
 
 // Simple starter component for the Card
-// This will be fully implemented by Eilish
 export default function Card({ pet, onClick }: Props) {
   return (
     <button

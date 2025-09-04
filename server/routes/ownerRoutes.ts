@@ -3,11 +3,6 @@ import { getOwnerById, getPetsByOwnerId } from '../db/functions/owners'
 
 const router = express.Router()
 
-/**
- * GET /api/v1/owners/:id
- * Feature 6: Authentication & Authorization
- * Get owner details
- */
 router.get('/:id', async (req, res) => {
   try {
     const id = req.params.id
@@ -28,11 +23,6 @@ router.get('/:id', async (req, res) => {
   }
 })
 
-/**
- * GET /api/v1/owners/:ownerId/pets
- * Feature 6: Authentication & Authorization
- * Get all pets for an owner
- */
 router.get('/:ownerId/pets', async (req, res) => {
   try {
     const ownerId = req.params.ownerId

@@ -1,14 +1,30 @@
-import { Link } from 'react-router-dom'
+import { useAuth0 } from '@auth0/auth0-react'
+import { IfAuthenticated, IfNotAuthenticated } from './Authenticated.tsx'
 
 function Nav() {
+  const { logout, loginWithRedirect, user } = useAuth0()
+
+  const handleSignOut = () => {
+    logout()
+  }
+
+  const handleSignIn = () => {
+    loginWithRedirect({
+      authorizationParams: {
+        redirectUri: `${window.location.origin}`,
+      },
+    })
+  }
   return (
-    <nav className="flex gap-4 p-4">
-      <Link to="/">Home</Link>
-      <Link to="/random">Random</Link>
-      <Link to="/gallery">Gallery</Link>
-      <Link to="/add-pet">Add Pet</Link>
-      <Link to="/owners/owner1">Example Owner</Link>
-    </nav>
+    <div className="flex gap-4 p-4">
+      <IfAuthenticated>
+        <button onClick={handleSignOut}>Sign out</button>
+        {user && <p>Welcome! Signed in as: {user?.nickname}</p>}
+      </IfAuthenticated>
+      <IfNotAuthenticated>
+        <button onClick={handleSignIn}>Sign in</button>
+      </IfNotAuthenticated>
+    </div>
   )
 }
 
