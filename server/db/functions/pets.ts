@@ -95,3 +95,12 @@ export interface SearchCriteria {
 export async function searchPets(criteria: SearchCriteria) {
   return [] as Pet[]
 }
+
+/**
+ * Feature 7: Adopt a pet 
+ * Search for pets by criteria
+ */
+export async function adoptPetById(id: string | number) {
+  const result = await db('pets').where({id}).delete()
+  return result
+}

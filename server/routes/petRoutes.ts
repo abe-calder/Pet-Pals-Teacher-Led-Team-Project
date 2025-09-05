@@ -216,4 +216,19 @@ router.patch('/:id/favourite', async (req, res) => {
   }
 })
 
+/**
+ * PATCH /api/v1/pets/:id
+ * Feature 4: Adopting a Pet
+ */
+router.delete(`/:id`, async (req, res) => {
+  try {
+    const id = Number(req.params.id)
+    await db.adoptPetById(id)
+    res.sendStatus(204)
+  } catch (error) {
+    console.error(error)
+    res.send('There was an error...')
+  }
+})
+
 export default router
