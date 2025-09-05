@@ -1,19 +1,21 @@
 import useToggleFavorite from '@/hooks/use-toggle-favorite'
-import { Pet } from '@models/pets'
+import { Pet, PetData } from '@models/pets'
 
 interface Props {
   key?: number
-  pet: Pet
+  pet: PetData & { id?: number}
   onClick: () => void
 }
 
 // Simple starter component for the Card
 export default function Card({ pet, onClick }: Props) {
   const isfavouriteMutation = useToggleFavorite()
+  
   const handleInnerClick = (e: { stopPropagation: () => void }) => {
     e.stopPropagation()
     isfavouriteMutation.mutate({ id: pet.id, isfavourite: !pet.isfavourite })
   }
+  
   return (
     <>
       <div

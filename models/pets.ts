@@ -8,6 +8,7 @@ export interface PetData {
   imgUrl: string
   personalityTags: string
   isfavourite: boolean
+  file: unknown
 }
 
 export interface Pet extends PetData {

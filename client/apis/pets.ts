@@ -20,7 +20,9 @@ export async function getPetById(id: string) {
 // Feature 2: Home Page with Pet Carousel
 export async function getPets() {
   // TODO: Implement this function
-  return [] as Pet[]
+  const url = `${baseUrl}/`
+  const res = await request.get(url)
+  return res.body as Pet[]
 }
 
 // Feature 3: Pet Search and Filtering
@@ -39,8 +41,8 @@ export async function togglefavourite(id: number, isfavourite: boolean) {
 
 // Feature 7: Pet Profile Management (Create and Update)
 export async function addPet(pet: PetData) {
-  // TODO: Implement this function
-  return 0 as number
+  const response = await request.post(`${baseUrl}`).send(pet)
+  return response as unknown as PetData[]
 }
 
 // Feature 6: Adopt Pet
