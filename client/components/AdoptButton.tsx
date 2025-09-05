@@ -1,12 +1,14 @@
 import useAdoptPetById from '@/hooks/use-adopt-pet'
-import { useParams } from 'react-router'
+import { useNavigate, useParams } from 'react-router'
 export default function AdoptButton() {
   const { id } = useParams()
   const adoptPet = useAdoptPetById(id)
+  const navigate = useNavigate()
 
   const handleDelete = async (evt: React.FormEvent) => {
     evt.preventDefault()
     await adoptPet.mutateAsync()
+    navigate(`/random`)
   }
   return (
     <>
