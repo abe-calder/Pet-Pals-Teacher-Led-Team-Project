@@ -1,3 +1,4 @@
+import AdoptButton from '@/components/AdoptButton'
 import Card from '@/components/Card'
 import PageTitle from '@/components/PageTitle'
 import usePet from '@/hooks/use-pet'
@@ -21,6 +22,7 @@ function Pet() {
             console.log('clicked pet!')
           }}
         />
+        <AdoptButton/>
       </div>
     </>
   )

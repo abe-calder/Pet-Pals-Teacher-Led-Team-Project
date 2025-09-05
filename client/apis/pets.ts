@@ -37,16 +37,17 @@ export async function togglefavourite(id: number, isfavourite: boolean) {
   // TODO: Implement this function
 }
 
-// Feature 7: Pet Profile Management (Create and Update)
+// Feature 8: Pet Profile Management (Create and Update)
 export async function addPet(pet: PetData) {
   const response = await request.post(`${baseUrl}`).send(pet)
   return response as unknown as PetData[]
 }
 
-// Feature 6: Adopt Pet
-export async function adoptPetById(id: number) {
+// Feature 7: Adopt Pet
+export async function adoptPetById(id: string |  number) {
   // TODO: Implement this function
-  return
+  const response = await request.delete(`${baseUrl}/${id}`)
+  return response
 }
 
 // Feature 7: Pet Profile Management (Create and Update)
