@@ -45,7 +45,6 @@ export async function addPet(pet: PetData) {
 
 // Feature 7: Adopt Pet
 export async function adoptPetById(id: string |  number) {
-  // TODO: Implement this function
   const response = await request.delete(`${baseUrl}/${id}`)
   return response
 }

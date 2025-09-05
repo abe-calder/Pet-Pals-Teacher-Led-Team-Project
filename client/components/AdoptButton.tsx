@@ -1,9 +1,8 @@
 import useAdoptPetById from '@/hooks/use-adopt-pet'
-import {useParams} from 'react-router'
+import { useParams } from 'react-router'
 export default function AdoptButton() {
-  const {id} = useParams()
+  const { id } = useParams()
   const adoptPet = useAdoptPetById(id)
-  
 
   const handleDelete = async (evt: React.FormEvent) => {
     evt.preventDefault()
@@ -12,7 +11,15 @@ export default function AdoptButton() {
   return (
     <>
       <form onSubmit={handleDelete}>
-        <button style={{border: '1px solid #4fc3f7', marginLeft: '1vw', padding: '0.1vw'}}>Adopt Pet</button>
+        <button
+          style={{
+            border: '1px solid #4fc3f7',
+            marginLeft: '1vw',
+            padding: '0.1vw',
+          }}
+        >
+          Adopt Pet
+        </button>
       </form>
     </>
   )
