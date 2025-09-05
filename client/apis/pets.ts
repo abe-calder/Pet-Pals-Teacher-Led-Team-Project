@@ -33,6 +33,7 @@ export async function searchPets(criteria: any) {
 export async function togglefavourite(id: number, isfavourite: boolean) {
   const url = `${baseUrl}/${id}/favourite`
   const res = await request.patch(url).send({ isfavourite })
+  console.log(isfavourite)
   return res.body
 }
 
