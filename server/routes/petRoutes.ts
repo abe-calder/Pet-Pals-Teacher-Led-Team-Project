@@ -137,7 +137,6 @@ router.get('/:id/matches', async (req, res) => {
  */
 router.post('/', upload.single('uploaded_file'), async (req, res) => {
   try {
-    // TODO: Implement this route
     const {
       ownerId,
       name,
@@ -177,7 +176,7 @@ router.post('/', upload.single('uploaded_file'), async (req, res) => {
 })
 
 /**
- * PUT /api/v1/pets/:id8i
+ * PUT /api/v1/pets/:id
  * Feature 9: Update Pet Profile
  * Update an existing pet
  */

@@ -35,7 +35,6 @@ export async function togglefavourite(id: number, isfavourite: boolean) {
 
 // Feature 7: Pet Profile Management (Create and Update)
 export async function addPet(pet: PetData) {
-  // TODO: Implement this function
   const response = await request.post(`${baseUrl}`).send(pet)
   return response as unknown as PetData[]
 }

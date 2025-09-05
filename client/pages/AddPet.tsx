@@ -64,16 +64,17 @@ export default function AddingPet() {
         </div>
         <form encType="multipart/form-data" onSubmit={handleSubmit}>
           <div style={{ display: 'grid' }}>
-            <label className="form-inputs">Which Owner?...
-            <input
-              style={{paddingLeft: '1vw'}}
-              type="text"
-              name="ownerId"
-              onChange={handleChange}
-              value={formState.ownerId}
-              id="ownerId"
-              placeholder="owner1..."
-            />
+            <label className="form-inputs">
+              Which Owner?...
+              <input
+                style={{ paddingLeft: '1vw' }}
+                type="text"
+                name="ownerId"
+                onChange={handleChange}
+                value={formState.ownerId}
+                id="ownerId"
+                placeholder="owner1..."
+              />
             </label>
             <input
               className="form-inputs"
@@ -111,16 +112,17 @@ export default function AddingPet() {
               placeholder="Breed..."
               id="breed"
             />
-            <label className="form-inputs">Age... 
-            <input
-            style={{paddingLeft: '1vw'}}
-              type="text"
-              name="age"
-              onChange={handleChange}
-              value={formState.age}
-              placeholder="Age..."
-              id="age"
-            />
+            <label className="form-inputs">
+              Age...
+              <input
+                style={{ paddingLeft: '1vw' }}
+                type="text"
+                name="age"
+                onChange={handleChange}
+                value={formState.age}
+                placeholder="Age..."
+                id="age"
+              />
             </label>
             <label className="form-inputs">
               Upload Image here...
