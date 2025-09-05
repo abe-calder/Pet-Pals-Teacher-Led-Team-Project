@@ -1,8 +1,20 @@
 import express from 'express'
 import * as db from '../db/functions/pets'
-
+import multer from 'multer'
 
 const router = express.Router()
+
+const storage = multer.diskStorage({
+  destination: (req, file, cb) => {
+    cb(null, './public/images')
+  },
+  filename: (req, file, cb) => {
+    cb(null, `${Date.now()}-${file.originalname}`)
+  },
+})
+
+const upload = multer({ storage: storage })
+
 
 /**
  * GET /api/v1/pets/random
@@ -123,7 +135,7 @@ router.get('/:id/matches', async (req, res) => {
  * Feature 8: Create Pet Profile
  * Add a new pet
  */
-router.post('/', async (req, res) => {
+router.post('/', upload.single('uploaded_file'), async (req, res) => {
   try {
     // TODO: Implement this route
     const {
@@ -133,10 +145,10 @@ router.post('/', async (req, res) => {
       species,
       breed,
       age,
-      imgUrl,
       personalityTags,
       isfavourite,
     } = req.body
+     if (req.file) {
     const convert = {
       owner_id: ownerId,
       name,
@@ -144,13 +156,16 @@ router.post('/', async (req, res) => {
       bio,
       breed,
       age,
-      img_url: imgUrl,
+      img_url: `/images/${req.file?.filename}`,
       personality_tags: personalityTags,
       is_favourite: isfavourite,
     }
     const [result] = await db.addPet(convert)
 
     res.status(201).json({ newPet: result, message: 'added pet' })
+    } else {
+      res.sendStatus(400).json('something went wrong with the image url')
+    }
   } catch (error) {
     if (error instanceof Error) {
       console.error(error.message)
