@@ -54,7 +54,7 @@ export async function getPets() {
  * Toggle favourite status for a pet
  */
 export async function togglefavourite(id: number, isfavourite: boolean) {
-  return
+  return db('pets').where({ id }).update({ is_favourite: isfavourite })
 }
 
 /**

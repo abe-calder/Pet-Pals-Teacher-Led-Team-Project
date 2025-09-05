@@ -14,7 +14,6 @@ export async function getRandomPet(count: number) {
 export async function getPetById(id: string) {
   const url = `${baseUrl}/${id}`
   const res = await request.get(url)
-  // TODO: Implement this function
   return res.body as Pet
 }
 
@@ -34,7 +33,10 @@ export async function searchPets(criteria: any) {
 
 // Feature 4: Favoriting Pets
 export async function togglefavourite(id: number, isfavourite: boolean) {
-  // TODO: Implement this function
+  const url = `${baseUrl}/${id}/favourite`
+  const res = await request.patch(url).send({ isfavourite })
+  console.log(isfavourite)
+  return res.body
 }
 
 // Feature 7: Pet Profile Management (Create and Update)
