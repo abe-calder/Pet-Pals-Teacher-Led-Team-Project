@@ -41,7 +41,7 @@ router.get('/', async (req, res) => {
       console.error('unknown error')
     }
     res.status(500).json({
-      error: `Something went wrong fetching pets.`,
+      error: `Pets are sleeping give them a bit.`,
     })
   }
 })
@@ -55,7 +55,9 @@ router.get('/', async (req, res) => {
 router.get('/search', async (req, res) => {
   try {
     // TODO: Implement this route
-    res.status(501).json({ message: 'Not implemented yet' })
+    const {queryColumn, queryInput} = req.query
+    const result = await db.getPetsSearch(queryColumn as string, queryInput as string)
+    res.json(result)
   } catch (error) {
     if (error instanceof Error) {
       console.error(error.message)
