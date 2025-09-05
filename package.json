@@ -35,6 +35,8 @@
     "jwks-rsa": "^3.1.0",
     "knex": "^2.5.1",
     "multer": "^2.0.2",
+    "react-slick": "^0.31.0",
+    "slick-carousel": "^1.8.1",
     "sqlite3": "^5.1.7",
     "superagent": "^8.1.2"
   },

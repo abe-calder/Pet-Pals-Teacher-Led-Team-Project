@@ -15,7 +15,6 @@ const storage = multer.diskStorage({
 
 const upload = multer({ storage: storage })
 
-
 /**
  * GET /api/v1/pets/random
  * Random Page
@@ -45,8 +44,8 @@ router.get('/random', async (req, res) => {
  */
 router.get('/', async (req, res) => {
   try {
-    // TODO: Implement this route
-    res.status(501).json({ message: 'Not implemented yet' })
+    const allPets = await db.getPets()
+    res.json(allPets)
   } catch (error) {
     if (error instanceof Error) {
       console.error(error.message)
@@ -147,21 +146,21 @@ router.post('/', upload.single('uploaded_file'), async (req, res) => {
       personalityTags,
       isfavourite,
     } = req.body
-     if (req.file) {
-    const convert = {
-      owner_id: ownerId,
-      name,
-      species,
-      bio,
-      breed,
-      age,
-      img_url: `/images/${req.file?.filename}`,
-      personality_tags: personalityTags,
-      is_favourite: isfavourite,
-    }
-    const [result] = await db.addPet(convert)
+    if (req.file) {
+      const convert = {
+        owner_id: ownerId,
+        name,
+        species,
+        bio,
+        breed,
+        age,
+        img_url: `/images/${req.file?.filename}`,
+        personality_tags: personalityTags,
+        is_favourite: isfavourite,
+      }
+      const [result] = await db.addPet(convert)
 
-    res.status(201).json({ newPet: result, message: 'added pet' })
+      res.status(201).json({ newPet: result, message: 'added pet' })
     } else {
       res.sendStatus(400).json('something went wrong with the image url')
     }
