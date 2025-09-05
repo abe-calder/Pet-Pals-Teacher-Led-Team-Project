@@ -26,10 +26,6 @@ export async function getPetById(id: number): Promise<Pet> {
     .select(...petColumns) as unknown as Pet
 }
 
-/**
- * Feature 2: Home Page with Pet Carousel
- * Get random pets
- */
 export async function getRandomPets(count: number) {
   const randomPets = await db('pets')
     .orderByRaw('RANDOM()')
@@ -43,7 +39,14 @@ export async function getRandomPets(count: number) {
  * Get all pets
  */
 export async function getPets() {
-  return [] as Pet[]
+  const allPets = await db('pets').select(
+    'id',
+    'name',
+    'bio',
+    'img_url as imgUrl',
+    'is_favourite as isfavourite',
+  )
+  return allPets as Pet[]
 }
 
 /**

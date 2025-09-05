@@ -21,7 +21,9 @@ export async function getPetById(id: string) {
 // Feature 2: Home Page with Pet Carousel
 export async function getPets() {
   // TODO: Implement this function
-  return [] as Pet[]
+  const url = `${baseUrl}/`
+  const res = await request.get(url)
+  return res.body as Pet[]
 }
 
 // Feature 3: Pet Search and Filtering
