@@ -44,7 +44,7 @@ export default function SimpleSlider() {
         {pets.map((pet: Pet) => (
           <div key={pet.id} className="flex justify-center">
             <div className="flex justify-center">
-            <Card pet={pet} onClick={() => handleCardClick(pet)} />
+            <Card key={pet.id} pet={pet} onClick={() => handleCardClick(pet)} />
               </div>
           </div>
         ))}

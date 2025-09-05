@@ -1,8 +1,8 @@
-import { Pet } from '@models/pets'
+import { Pet, PetData } from '@models/pets'
 
 interface Props {
   key?: number
-  pet: Pet
+  pet: PetData & { id?: number}
   onClick: () => void
 }
 
