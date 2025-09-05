@@ -38,6 +38,19 @@ export async function getRandomPets(count: number) {
  * Feature 2 & 3: Home Page with Pet Carousel / Pet Search and Filtering
  * Get all pets
  */
+export async function getPetsSearch(queryColumn: string, queryInput: string) {
+  const allPets = await db('pets')
+    .whereILike(queryColumn, `%${queryInput}%`)
+    .select(
+      'id',
+      'name',
+      'bio',
+      'img_url as imgUrl',
+      'is_favourite as isfavourite',
+    )
+  return allPets as Pet[]
+}
+
 export async function getPets() {
   const allPets = await db('pets').select(
     'id',
@@ -48,6 +61,16 @@ export async function getPets() {
   )
   return allPets as Pet[]
 }
+// export async function getPets(filters?: PetSearchCriteria &{
+//   search?: string;
+//   minAge?: number;
+//   maxAge?: number;
+//   personality?: string | string[];
+//   page?: number;
+//   limit?: number;
+// }) {
+//   return [] as Pet[]
+// }
 
 /**
  * Feature 4: Favoriting Pets
