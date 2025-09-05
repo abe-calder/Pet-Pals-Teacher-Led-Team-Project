@@ -162,8 +162,10 @@ router.put('/:id', async (req, res) => {
  */
 router.patch('/:id/favourite', async (req, res) => {
   try {
-    // TODO: Implement this route
-    res.status(501).json({ message: 'Not implemented yet' })
+    const id = Number(req.params.id)
+    const { isfavourite } = req.body
+    await db.togglefavourite(id, isfavourite)
+    res.sendStatus(204)
   } catch (error) {
     if (error instanceof Error) {
       console.error(error.message)
