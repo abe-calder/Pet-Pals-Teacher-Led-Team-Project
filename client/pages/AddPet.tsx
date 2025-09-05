@@ -123,7 +123,6 @@ export default function AddingPet() {
               <input
                 style={{ paddingLeft: '1vw' }}
                 onChange={handleFileChange}
-                // value={formState.imgUrl}
                 type="file"
                 id="img-url"
               />
