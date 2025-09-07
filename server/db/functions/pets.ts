@@ -110,7 +110,7 @@ export async function searchPets(criteria: SearchCriteria) {
 
 /**
  * Feature 7: Adopt a pet
- * Search for pets by criteria
+ * Delete an existing pet
  */
 export async function adoptPetById(id: string | number) {
   const result = await db('pets').where({ id }).delete()
