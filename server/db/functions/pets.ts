@@ -40,7 +40,7 @@ export async function getRandomPets(count: number) {
  */
 export async function getPetsSearch(queryColumn: string, queryInput: string) {
   const allPets = await db('pets')
-    .whereILike(queryColumn, `%${queryInput}%`)
+    .whereLike(queryColumn, `%${queryInput}%`)
     .select(
       'id',
       'name',
@@ -61,31 +61,22 @@ export async function getPets() {
   )
   return allPets as Pet[]
 }
-// export async function getPets(filters?: PetSearchCriteria &{
-//   search?: string;
-//   minAge?: number;
-//   maxAge?: number;
-//   personality?: string | string[];
-//   page?: number;
-//   limit?: number;
-// }) {
-//   return [] as Pet[]
-// }
 
 /**
  * Feature 4: Favoriting Pets
  * Toggle favourite status for a pet
  */
 export async function togglefavourite(id: number, isfavourite: boolean) {
-  return
+  return db('pets').where({ id }).update({ is_favourite: isfavourite })
 }
 
 /**
  * Feature 8: Create Pet Profile
  * Add a new pet
  */
-export async function addPet(petData: PetData) {
-  return 0 as number
+export async function addPet(petData: unknown) {
+  const petAdd = await db('pets').insert(petData)
+  return petAdd as number[]
 }
 
 /**
@@ -115,4 +106,13 @@ export interface SearchCriteria {
 
 export async function searchPets(criteria: SearchCriteria) {
   return [] as Pet[]
+}
+
+/**
+ * Feature 7: Adopt a pet
+ * Search for pets by criteria
+ */
+export async function adoptPetById(id: string | number) {
+  const result = await db('pets').where({ id }).delete()
+  return result
 }

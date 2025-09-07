@@ -185,3 +185,8 @@
     text-wrap: balance;
   }
 }
+
+.form-inputs {
+  padding: 1vw;
+  border: 1px solid black
+}
