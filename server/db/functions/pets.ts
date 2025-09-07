@@ -38,6 +38,19 @@ export async function getRandomPets(count: number) {
  * Feature 2 & 3: Home Page with Pet Carousel / Pet Search and Filtering
  * Get all pets
  */
+export async function getPetsSearch(queryColumn: string, queryInput: string) {
+  const allPets = await db('pets')
+    .whereLike(queryColumn, `%${queryInput}%`)
+    .select(
+      'id',
+      'name',
+      'bio',
+      'img_url as imgUrl',
+      'is_favourite as isfavourite',
+    )
+  return allPets as Pet[]
+}
+
 export async function getPets() {
   const allPets = await db('pets').select(
     'id',
@@ -62,8 +75,7 @@ export async function togglefavourite(id: number, isfavourite: boolean) {
  * Add a new pet
  */
 export async function addPet(petData: unknown) {
-  const petAdd = await db('pets')
-    .insert(petData)
+  const petAdd = await db('pets').insert(petData)
   return petAdd as number[]
 }
 
@@ -97,10 +109,10 @@ export async function searchPets(criteria: SearchCriteria) {
 }
 
 /**
- * Feature 7: Adopt a pet 
- * Search for pets by criteria
+ * Feature 7: Adopt a pet
+ * Delete an existing pet
  */
 export async function adoptPetById(id: string | number) {
-  const result = await db('pets').where({id}).delete()
+  const result = await db('pets').where({ id }).delete()
   return result
 }
