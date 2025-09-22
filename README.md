@@ -17,23 +17,6 @@ PetPals is a full-stack application that allows users to:
 ### 0. Cloning and installation
 
 - [ ] Clone this repo, navigate to it, install packages, and start the server with `npm run dev`
-  <details style="padding-left: 2em">
-    <summary>Tip</summary>
-
-    You may also want to start a new branch
-    ```sh
-    cd PetPals
-    npm i
-    git checkout -b <branchname>
-    npm run dev
-    ```
-  </details>
-
-<details>
-  <summary>More about using <code>npm</code> vs <code>npx</code></summary>
-
-  - When running knex, run `npm run knex <command>`, e.g. `npm run knex migrate:latest` rather than using `npx`
-</details>
 
 ---
 
@@ -69,13 +52,6 @@ The project includes a modernized styling setup with:
 - Component classes for common UI elements (.card, .btn, .input)
 - A modern CSS reset for better cross-browser consistency
 - Noctis color theme variables
-
-#### Recommended Extensions
-
-- Tailwind CSS IntelliSense
-- PostCSS Language Support
-- ESLint
-- Prettier
 
 ### 2. Our DB Schema
 
