@@ -1,4 +1,7 @@
-# PetPals - Pet Profile Directory
+# This is a Teacher Led Project that my fellow Dev Academy Studends and I worked on
+
+
+## PetPals - Pet Profile Directory
 
 A social platform for pet owners to showcase their pets, browse pet collections, and connect with fellow pet enthusiasts.
 
